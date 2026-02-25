@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HomeMAXX | Fast Cash Offers for Your Home</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/assets/images/favicon.png">
+    <!-- CSS -->
+    <style>
+      /* Test styles */
+      body {
+        font-family: 'Inter', sans-serif;
+        margin: 0;
+        padding: 0;
+        color: #1f2937;
+      }
+      .site-header {
+        background: white;
+        padding: 1rem 0;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      }
+      .container {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+      }
+      .header-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .logo {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: #2563eb;
+      }
+
+      /* Language Toggle Styles */
+      .header-right {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .language-toggle-container {
+        position: relative;
+        z-index: 1100;
+      }
+
+      .language-toggle {
+        position: relative;
+        display: inline-block;
+      }
+
+      .language-btn {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 0.75rem;
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 0.5rem;
+        cursor: pointer;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: #374151;
+        transition: all 0.2s;
+      }
+
+      .language-btn:hover {
+        background: #f9fafb;
+        border-color: #d1d5db;
+      }
+
+      .flag-icon {
+        width: 20px;
+        height: 12px;
+        border-radius: 2px;
+      }
+
+      .language-text {
+        font-weight: 600;
+        color: #1f2937;
+      }
+
+      .dropdown-icon {
+        color: #6b7280;
+        transition: transform 0.2s;
+      }
+
+      .language-toggle.active .dropdown-icon {
+        transform: rotate(180deg);
+      }
+
+      .language-dropdown {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        margin-top: 0.25rem;
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 0.5rem;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        min-width: 140px;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: all 0.2s;
+        z-index: 1000;
+      }
+
+      .language-toggle.active .language-dropdown {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      .language-option {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem;
+        cursor: pointer;
+        font-size: 0.875rem;
+        color: #374151;
+        transition: background-color 0.2s;
+      }
+
+      .language-option:hover {
+        background: #f9fafb;
+      }
+
+      .language-option:first-child {
+        border-radius: 0.5rem 0.5rem 0 0;
+      }
+
+      .language-option:last-child {
+        border-radius: 0 0 0.5rem 0.5rem;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 0.75rem 1.5rem;
+        background: #2563eb;
+        color: white;
+        border-radius: 0.375rem;
+        text-decoration: none;
+        font-weight: 500;
+      }
+      .hero {
+        padding: 8rem 0;
+        background: #f0f9ff;
+        margin-top: 4rem;
+      }
+      .hero h1 {
+        font-size: 3rem;
+        font-weight: 800;
+        margin-bottom: 1rem;
+        text-align: center;
+      }
+      .hero p {
+        font-size: 1.25rem;
+        text-align: center;
+        margin-bottom: 2rem;
+        color: #6b7280;
+      }
+      .hero .btn {
+        display: block;
+        margin: 0 auto;
+        width: fit-content;
+      }
+
+      /* Mobile responsive */
+      @media (max-width: 768px) {
+        .header-inner {
+          flex-direction: column;
+          gap: 1rem;
+        }
+
+        .header-right {
+          flex-direction: row;
+          gap: 1rem;
+        }
+
+        .hero h1 {
+          font-size: 2rem;
+        }
+
+        .hero p {
+          font-size: 1rem;
+        }
+      }
+
+      /* Mobile popup offer sizing adjustments */
+      @media (max-width: 768px) {
+        .cash-offer-popup {
+          width: 95vw !important;
+          max-width: 350px !important;
+          padding: 1.5rem !important;
+          margin: 0 auto !important;
+          top: 50% !important;
+          left: 50% !important;
+          transform: translate(-50%, -50%) !important;
+          max-height: 85vh !important;
+          overflow-y: auto !important;
+        }
+        
+        .cash-offer-popup h1 {
+          font-size: 1.5rem !important;
+          line-height: 1.3 !important;
+          margin-bottom: 0.75rem !important;
+        }
+        
+        .cash-offer-popup .amount {
+          font-size: 2.5rem !important;
+          margin: 0.75rem 0 !important;
+        }
+        
+        .cash-offer-popup .subtitle {
+          font-size: 1.1rem !important;
+          margin-bottom: 0.5rem !important;
+        }
+        
+        .cash-offer-popup .description {
+          font-size: 0.9rem !important;
+          margin-bottom: 1rem !important;
+        }
+        
+        .cash-offer-popup .spots-banner {
+          padding: 0.75rem !important;
+          font-size: 0.9rem !important;
+          margin: 1rem 0 !important;
+        }
+        
+        .cash-offer-popup .benefits {
+          margin: 1rem 0 !important;
+        }
+        
+        .cash-offer-popup .benefit-item {
+          padding: 0.75rem !important;
+          margin-bottom: 0.5rem !important;
+          font-size: 0.85rem !important;
+        }
+        
+        .cash-offer-popup .cta-button {
+          padding: 0.875rem 1.5rem !important;
+          font-size: 1rem !important;
+          margin: 1rem 0 0.5rem 0 !important;
+        }
+        
+        .cash-offer-popup .close-timer {
+          font-size: 0.75rem !important;
+          padding: 0.25rem 0.5rem !important;
+        }
+      }
+      
+      @media (max-width: 480px) {
+        .cash-offer-popup {
+          width: 98vw !important;
+          max-width: 320px !important;
+          padding: 1.25rem !important;
+          max-height: 90vh !important;
+        }
+        
+        .cash-offer-popup h1 {
+          font-size: 1.3rem !important;
+        }
+        
+        .cash-offer-popup .amount {
+          font-size: 2.2rem !important;
+        }
+        
+        .cash-offer-popup .subtitle {
+          font-size: 1rem !important;
+        }
+        
+        .cash-offer-popup .description {
+          font-size: 0.85rem !important;
+        }
+      }
+    </style>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Language Toggle Script -->
+    <script src="/assets/js/language-toggle.js"></script>
+</head>
+<body>
+    <!-- Skip to main content -->
+    <a href="#main-content" class="skip-link" data-translate="nav.skip-to-main">Skip to main content</a>
+
+    <!-- Header -->
+    <header id="header" class="site-header">
+        <div class="container">
+            <div class="header-inner">
+                <div class="logo" data-translate="nav.home">HomeMAXX</div>
+                
+                <div class="header-right">
+                    <!-- Language Toggle -->
+                    <div class="language-toggle-container">
+                        <div class="language-toggle" id="languageToggle">
+                            <button class="language-btn" id="languageBtn">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3Crect width='60' height='30' fill='%23B22234'/%3E%3Cpath d='M0,0h60v2.31H0V0z M0,4.62h60v2.31H0V4.62z M0,9.23h60v2.31H0V9.23z M0,13.85h60v2.31H0V13.85z M0,18.46h60v2.31H0V18.46z M0,23.08h60v2.31H0V23.08z M0,27.69h60V30H0V27.69z' fill='%23FFFFFF'/%3E%3Crect width='24' height='16.15' fill='%233C3B6E'/%3E%3C/svg%3E" alt="English" class="flag-icon" id="currentFlag">
+                                <span class="language-text" id="currentLanguage">EN</span>
+                                <svg class="dropdown-icon" width="12" height="8" viewBox="0 0 12 8" fill="none">
+                                    <path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                            <div class="language-dropdown" id="languageDropdown">
+                                <div class="language-option" data-lang="en">
+                                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3Crect width='60' height='30' fill='%23B22234'/%3E%3Cpath d='M0,0h60v2.31H0V0z M0,4.62h60v2.31H0V4.62z M0,9.23h60v2.31H0V9.23z M0,13.85h60v2.31H0V13.85z M0,18.46h60v2.31H0V18.46z M0,23.08h60v2.31H0V23.08z M0,27.69h60V30H0V27.69z' fill='%23FFFFFF'/%3E%3Crect width='24' height='16.15' fill='%233C3B6E'/%3E%3C/svg%3E" alt="English" class="flag-icon">
+                                    <span>English</span>
+                                </div>
+                                <div class="language-option" data-lang="es">
+                                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3Crect width='60' height='30' fill='%23AA151B'/%3E%3Crect width='60' height='10' y='10' fill='%23F1BF00'/%3E%3C/svg%3E" alt="Español" class="flag-icon">
+                                    <span>Español</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <nav class="main-nav">
+                        <ul>
+                            <li><a href="/" class="active" data-translate="nav.home">Home</a></li>
+                            <li><a href="/about.html" data-translate="nav.about">About Us</a></li>
+                            <li><a href="/properties.html" data-translate="nav.properties">Properties</a></li>
+                            <li><a href="/contact.html" data-translate="nav.contact">Contact</a></li>
+                        </ul>
+                    </nav>
+                    <div class="header-cta">
+                        <a href="#contact" class="btn btn-primary" data-translate="nav.get-offer">Get Offer</a>
+                    </div>
+                    <button class="mobile-menu-toggle" aria-label="Toggle mobile menu">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title" data-translate="hero.title">Sell Your Home, <span class="text-gradient">Stress-Free.</span></h1>
+                    <p class="hero-subtitle" data-translate="hero.subtitle">No repairs, no commissions, no showings. Get a fair, no-obligation cash offer for your home in any condition. We make selling simple.</p>
+                    <div class="hero-cta">
+                        <a href="#contact" class="btn btn-primary btn-lg" data-translate="hero.get-offer">Get My Cash Offer</a>
+                        <a href="#deals" class="btn btn-outline btn-lg" data-translate="hero.view-deals">View Current Deals</a>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-scroll-indicator">
+                <span data-translate="hero.scroll-to-explore">Scroll to explore</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </section>
+
+        <!-- Featured Properties Section -->
+        <section id="deals" class="section section-deals">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title" data-translate="deals.title">Current Deals & Offers</h2>
+                    <p class="section-subtitle" data-translate="deals.subtitle">Explore properties available now. Place a bid or accept the offer to secure your next investment.</p>
+                </div>
+                <div id="deals-grid" class="deals-grid">
+                    <!-- Properties will be loaded dynamically via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Process Section -->
+        <section id="process" class="section section-process">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title" data-translate="process.title">Our 3-Step Process</h2>
+                    <p class="section-subtitle" data-translate="process.subtitle">We've simplified the home selling experience from start to finish.</p>
+                </div>
+                <div class="process-steps">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <h3 class="step-title" data-translate="process.step1.title">Submit Your Info</h3>
+                        <p class="step-description" data-translate="process.step1.desc">Fill out our simple form with your property address and basic details. It takes less than a minute.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <h3 class="step-title" data-translate="process.step2.title">Get Your Offer</h3>
+                        <p class="step-description" data-translate="process.step2.desc">Our team analyzes your property and sends a competitive, no-obligation cash offer within 24 hours.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <h3 class="step-title" data-translate="process.step3.title">Close & Get Paid</h3>
+                        <p class="step-description" data-translate="process.step3.desc">If you accept, we handle the paperwork and you choose the closing date. Get your cash in as little as 7 days.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us Section -->
+        <section id="why-us" class="section section-why-us">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title" data-translate="why-us.title">The HomeMAXX Advantage</h2>
+                    <p class="section-subtitle" data-translate="why-us.subtitle">Experience the modern way to sell your property.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🏠</div>
+                        <h3 class="feature-title" data-translate="why-us.feature1.title">Sell As-Is</h3>
+                        <p class="feature-description" data-translate="why-us.feature1.desc">No repairs, no cleaning, no hassle. We buy properties in any condition.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💰</div>
+                        <h3 class="feature-title" data-translate="why-us.feature2.title">No Fees</h3>
+                        <p class="feature-description" data-translate="why-us.feature2.desc">No commissions, no closing costs, no hidden fees. The offer we make is what you get.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3 class="feature-title" data-translate="why-us.feature3.title">Fast Closing</h3>
+                        <p class="feature-description" data-translate="why-us.feature3.desc">Close on your timeline, in as little as 7 days. We work around your schedule.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">👨‍💼</div>
+                        <h3 class="feature-title" data-translate="why-us.feature4.title">Expert Team</h3>
+                        <p class="feature-description" data-translate="why-us.feature4.desc">Our experienced team guides you through every step, ensuring a smooth process.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="section section-testimonials">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title" data-translate="testimonials.title">What Our Clients Say</h2>
+                    <p class="section-subtitle" data-translate="testimonials.subtitle">Don't just take our word for it. Here's what our clients have to say about working with us.</p>
+                </div>
+                <div class="testimonials-slider">
+                    <!-- Testimonials will be loaded dynamically via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section id="contact" class="section section-cta">
+            <div class="container">
+                <div class="cta-card">
+                    <div class="cta-content">
+                        <h2 class="cta-title" data-translate="cta.title">Ready for Your Fair Cash Offer?</h2>
+                        <p class="cta-subtitle" data-translate="cta.subtitle">It's free, fast, and there's zero obligation. Find out what your home is worth today.</p>
+                        
+                        <!-- Contact Form -->
+                        <form id="contact-form" class="contact-form">
+                            <div class="form-group">
+                                <input type="text" id="name" name="name" placeholder="Your Name" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" id="email" name="email" placeholder="Your Email" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="tel" id="phone" name="phone" placeholder="Your Phone" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="text" id="address" name="address" placeholder="Property Address" required>
+                            </div>
+                            <div class="form-group">
+                                <textarea id="message" name="message" placeholder="Tell us about your property" rows="3"></textarea>
+                            </div>
+                            <div class="form-submit">
+                                <a href="/website/pages/address-entry.html" class="btn btn-primary btn-block" data-translate="cta.get-offer">Get My Cash Offer</a>
+                            </div>
+                            <p class="form-disclaimer" data-translate="cta.disclaimer">By submitting this form, you agree to our <a href="/privacy.html">Privacy Policy</a> and consent to be contacted by HomeMAXX.</p>
+                        </form>
+                    </div>
+                    <div class="cta-image">
+                        <img src="/assets/images/cta-image.jpg" alt="Happy Home Seller">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-widget">
+                    <h3 class="footer-widget-title" data-translate="footer.company">HomeMAXX</h3>
+                    <p data-translate="footer.address">6628 Sky Pointe Dr. Ste.129-1378, Las Vegas, NV 89131</p>
+                    <p data-translate="footer.phone">(725) 772-9847</p>
+                    <p data-translate="footer.hours">Support Hours: 8am-8pm PST</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-widget">
+                    <h3 class="footer-widget-title" data-translate="footer.quick-links">Quick Links</h3>
+                    <ul>
+                        <li><a href="/" data-translate="footer.home">Home</a></li>
+                        <li><a href="/about.html" data-translate="footer.about">About Us</a></li>
+                        <li><a href="/properties.html" data-translate="footer.properties">Properties</a></li>
+                        <li><a href="/contact.html" data-translate="footer.contact">Contact</a></li>
+                        <li><a href="/blog.html" data-translate="footer.blog">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-widget">
+                    <h3 class="footer-widget-title" data-translate="footer.contact-info">Contact Info</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Main St, Las Vegas, NV 89101</li>
+                        <li><i class="fas fa-phone"></i> (702) 555-1234</li>
+                        <li><i class="fas fa-envelope"></i> info@homemaxx.com</li>
+                    </ul>
+                </div>
+                <div class="footer-widget">
+                    <h3 class="footer-widget-title" data-translate="footer.newsletter">Newsletter</h3>
+                    <p data-translate="footer.newsletter-desc">Subscribe to our newsletter for the latest property updates and investment opportunities.</p>
+                    <form class="newsletter-form">
+                        <div class="form-group">
+                            <input type="email" placeholder="Your Email" required>
+                            <button type="submit" aria-label="Subscribe"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-translate="footer.copyright">&copy; 2025 HomeMAXX LLC. All Rights Reserved. | <a href="/privacy.html">Privacy Policy</a> | <a href="/terms.html">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Property Modal -->
+    <div id="property-modal" class="modal">
+        <div class="modal-content">
+            <!-- Modal content will be loaded dynamically via JavaScript -->
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script src="/assets/js/main.js" defer></script>
+    <script>
+        // Initialize language toggle functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeLanguageToggle();
+        });
+
+        function initializeLanguageToggle() {
+            const languageBtn = document.getElementById('languageBtn');
+            const languageToggle = document.getElementById('languageToggle');
+            const languageOptions = document.querySelectorAll('.language-option');
+            const currentFlag = document.getElementById('currentFlag');
+            const currentLanguage = document.getElementById('currentLanguage');
+
+            // Toggle dropdown
+            languageBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                languageToggle.classList.toggle('active');
+            });
+
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function() {
+                languageToggle.classList.remove('active');
+            });
+
+            // Handle language selection
+            languageOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    const selectedLang = this.dataset.lang;
+                    const flagImg = this.querySelector('.flag-icon').src;
+                    const langText = selectedLang.toUpperCase();
+
+                    // Update current display
+                    currentFlag.src = flagImg;
+                    currentLanguage.textContent = langText;
+
+                    // Close dropdown
+                    languageToggle.classList.remove('active');
+
+                    // Trigger language change event
+                    if (window.languageToggle && window.languageToggle.setLanguage) {
+                        window.languageToggle.setLanguage(selectedLang);
+                    }
+
+                    console.log('Language changed to:', selectedLang);
+                });
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "homemaxx-site",
+  "private": true,
+  "version": "1.0.0",
+  "description": "HomeMAXX static site with Netlify Functions",
+  "license": "MIT",
+  "engines": {
+    "node": "18"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^6.4.1",
+    "archiver": "^7.0.1",
+    "form-data": "^4.0.4",
+    "node-fetch": "^2.7.0"
+  },
+  "scripts": {
+    "build": "echo 'No build step required for static site'"
+  }
+}
