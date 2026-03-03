@@ -1,6 +1,6 @@
 class CookieConsent {
   constructor() {
-    this.consentKey = 'homemaxx_cookie_consent';
+    this.consentKey = 'blackbox_cookie_consent';
     this.consentData = this.getStoredConsent();
     this.init();
   }

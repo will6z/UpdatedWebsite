@@ -1,4 +1,4 @@
-# HomeMAXX Design System
+# BlackBOX Design System
 
 ## Table of Contents
 1. [Colors](#colors)

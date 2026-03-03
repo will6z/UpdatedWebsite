@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * HomeMAXX Opendoor-Style Funnel
+ * BlackBOX Opendoor-Style Funnel
  * Complete redesign with dynamic flows, image questions, and clean UX
  */
 
@@ -20,12 +20,12 @@ class OpendoorFunnel {
   }
 
   clearPreviousData() {
-    // Clear all HomeMAXX-related localStorage items to prevent data persistence
+    // Clear all BlackBOX-related localStorage items to prevent data persistence
     const keysToRemove = [
-      'homemaxx_confirmed_address',
-      'homemaxx_funnel_data',
-      'homemaxx_current_step',
-      'homemaxx_offer_progress'
+      'blackbox_confirmed_address',
+      'blackbox_funnel_data',
+      'blackbox_current_step',
+      'blackbox_offer_progress'
     ];
     
     keysToRemove.forEach(key => {
@@ -40,10 +40,24 @@ class OpendoorFunnel {
     this.checkPreconfirmedAddress();
     this.createSteps();
     this.bindEvents();
-    
+
     // Start from appropriate step
     const startStep = this.preconfirmedAddress ? 1 : 0; // Skip address step if pre-confirmed
     this.showStep(startStep);
+  }
+
+  capturePropertyDetails() {
+    const beds = document.getElementById('pd-bedrooms');
+    const baths = document.getElementById('pd-bathrooms');
+    const sqft = document.getElementById('pd-sqft');
+    const year = document.getElementById('pd-year');
+    const lot = document.getElementById('pd-lot');
+
+    if (beds && beds.value) this.formData.bedrooms = beds.value;
+    if (baths && baths.value) this.formData.bathrooms = baths.value;
+    if (sqft && sqft.value) this.formData.squareFeet = sqft.value;
+    if (year && year.value) this.formData.yearBuilt = year.value;
+    if (lot && lot.value) this.formData.lotSize = lot.value;
   }
 
   checkPreconfirmedAddress() {
@@ -52,7 +66,7 @@ class OpendoorFunnel {
     const addressParam = urlParams.get('address');
     
     // Check localStorage for address from landing page
-    const storedAddress = localStorage.getItem('homemaxx_confirmed_address');
+    const storedAddress = localStorage.getItem('blackbox_confirmed_address');
     
     if (addressParam) {
       this.preconfirmedAddress = decodeURIComponent(addressParam);
@@ -61,7 +75,7 @@ class OpendoorFunnel {
       this.preconfirmedAddress = storedAddress;
       this.formData.address = this.preconfirmedAddress;
       // Clear from localStorage after use
-      localStorage.removeItem('homemaxx_confirmed_address');
+      localStorage.removeItem('blackbox_confirmed_address');
     }
   }
 
@@ -101,7 +115,7 @@ class OpendoorFunnel {
       {
         id: 'agent-options',
         title: 'Great! There are two ways agents can work with us.',
-        subtitle: 'You can decide what makes the most sense for you and the homeowner after you receive an estimated offer from HomeMAXX.',
+        subtitle: 'You can decide what makes the most sense for you and the homeowner after you receive an estimated offer from BlackBOX.',
         render: () => this.renderAgentOptionsStep(),
         condition: () => this.userType === 'agent'
       },
@@ -308,9 +322,22 @@ class OpendoorFunnel {
 
   nextStep() {
     if (!this.validateCurrentStep()) return;
-    
+
     const currentStepId = this.steps.filter(step => !step.condition || step.condition())[this.currentStep].id;
-    
+
+    // When leaving the address step, capture the address
+    if (currentStepId === 'address') {
+      const addressInput = document.getElementById('address-input');
+      if (addressInput && addressInput.value.trim()) {
+        this.formData.address = addressInput.value.trim();
+      }
+    }
+
+    // When leaving the property-details step, capture input values
+    if (currentStepId === 'property-details') {
+      this.capturePropertyDetails();
+    }
+
     if (this.currentStep < this.totalSteps - 1) {
       this.showStep(this.currentStep + 1);
     } else {
@@ -320,6 +347,11 @@ class OpendoorFunnel {
 
   prevStep() {
     if (this.currentStep > 0) {
+      // Save property details before navigating away
+      const currentStepId = this.steps.filter(step => !step.condition || step.condition())[this.currentStep].id;
+      if (currentStepId === 'property-details') {
+        this.capturePropertyDetails();
+      }
       this.showStep(this.currentStep - 1);
     }
   }
@@ -417,40 +449,33 @@ class OpendoorFunnel {
   }
 
   renderPropertyDetailsStep() {
-    // Use dynamic address from formData or preconfirmedAddress
     const address = this.formData.address || this.preconfirmedAddress || 'Address not provided';
-    
+
     return `
       <div class="property-details">
         <div class="detail-row">
           <span class="detail-label">Address</span>
           <span class="detail-value">${address}</span>
-          <a href="#" class="edit-link">Edit</a>
         </div>
-        <div class="detail-row">
-          <span class="detail-label">Bedrooms</span>
-          <span class="detail-value">${this.formData.bedrooms || 'Not specified'}</span>
-          <a href="#" class="edit-link">Edit</a>
+        <div class="form-group">
+          <label class="form-label" for="pd-bedrooms">Bedrooms</label>
+          <input type="number" class="form-input" id="pd-bedrooms" placeholder="e.g. 3" min="0" max="20" value="${this.formData.bedrooms || ''}">
         </div>
-        <div class="detail-row">
-          <span class="detail-label">Bathrooms</span>
-          <span class="detail-value">${this.formData.bathrooms || 'Not specified'}</span>
-          <a href="#" class="edit-link">Edit</a>
+        <div class="form-group">
+          <label class="form-label" for="pd-bathrooms">Bathrooms</label>
+          <input type="number" class="form-input" id="pd-bathrooms" placeholder="e.g. 2" min="0" max="20" step="0.5" value="${this.formData.bathrooms || ''}">
         </div>
-        <div class="detail-row">
-          <span class="detail-label">Square Feet</span>
-          <span class="detail-value">${this.formData.squareFeet || 'Not specified'}</span>
-          <a href="#" class="edit-link">Edit</a>
+        <div class="form-group">
+          <label class="form-label" for="pd-sqft">Square Feet</label>
+          <input type="number" class="form-input" id="pd-sqft" placeholder="e.g. 1800" min="0" value="${this.formData.squareFeet || ''}">
         </div>
-        <div class="detail-row">
-          <span class="detail-label">Year Built</span>
-          <span class="detail-value">${this.formData.yearBuilt || 'Not specified'}</span>
-          <a href="#" class="edit-link">Edit</a>
+        <div class="form-group">
+          <label class="form-label" for="pd-year">Year Built</label>
+          <input type="number" class="form-input" id="pd-year" placeholder="e.g. 1995" min="1800" max="2026" value="${this.formData.yearBuilt || ''}">
         </div>
-        <div class="detail-row">
-          <span class="detail-label">Lot Size</span>
-          <span class="detail-value">${this.formData.lotSize || 'Not specified'}</span>
-          <a href="#" class="edit-link">Edit</a>
+        <div class="form-group">
+          <label class="form-label" for="pd-lot">Lot Size (sq ft)</label>
+          <input type="number" class="form-input" id="pd-lot" placeholder="e.g. 5000" min="0" value="${this.formData.lotSize || ''}">
         </div>
       </div>
     `;
@@ -524,11 +549,11 @@ class OpendoorFunnel {
     return `
       <div class="option-grid" style="gap: 2rem;">
         <div class="agent-option">
-          <h3 data-translate="agent-options-refer">Refer to HomeMAXX</h3>
+          <h3 data-translate="agent-options-refer">Refer to BlackBOX</h3>
           <p style="color: #6b7280; margin: 0.5rem 0;" data-translate="agent-options-refer-description">Eligible for 1% referral commission</p>
           <ul style="color: #6b7280; font-size: 0.875rem; margin: 1rem 0; padding-left: 1rem;">
             <li data-translate="agent-options-refer-1">Ideal for when you can't (or don't want to) represent a client</li>
-            <li data-translate="agent-options-refer-2">Share the homeowner's contact information with HomeMAXX</li>
+            <li data-translate="agent-options-refer-2">Share the homeowner's contact information with BlackBOX</li>
             <li data-translate="agent-options-refer-3">That's all there is to it — we work with the homeowner to complete the sale</li>
           </ul>
         </div>
@@ -539,7 +564,7 @@ class OpendoorFunnel {
           <ul style="color: #6b7280; font-size: 0.875rem; margin: 1rem 0; padding-left: 1rem;">
             <li data-translate="agent-options-represent-1">Ideal for clients that need more guidance and support</li>
             <li data-translate="agent-options-represent-2">You'll represent your client throughout the entire process</li>
-            <li data-translate="agent-options-represent-3">You'll work directly with HomeMAXX and expect to have a representation agreement with your client</li>
+            <li data-translate="agent-options-represent-3">You'll work directly with BlackBOX and expect to have a representation agreement with your client</li>
           </ul>
         </div>
       </div>
@@ -753,11 +778,11 @@ class OpendoorFunnel {
         <label style="display: flex; align-items: flex-start; font-size: 0.875rem; color: #374151; line-height: 1.4;">
           <input type="checkbox" id="sms-consent-checkbox" style="margin-right: 0.5rem; margin-top: 0.2rem; flex-shrink: 0;" required>
           <span>
-            I consent to receive SMS messages from HomeMAXX about my property evaluation, cash offers, and related real estate services. 
+            I consent to receive SMS messages from BlackBOX about my property evaluation, cash offers, and related real estate services. 
             Message frequency varies (up to 5 messages per week). Message and data rates may apply. 
             Reply <strong>STOP</strong> to opt out or <strong>HELP</strong> for help. 
             Carriers are not liable for delayed or undelivered messages. 
-            By providing my phone number, I agree to HomeMAXX's 
+            By providing my phone number, I agree to BlackBOX's 
             <a href="pages/legal/terms-of-service.html" style="color: #3b82f6; text-decoration: underline;" target="_blank">Terms of Service</a> and 
             <a href="pages/legal/privacy-policy.html" style="color: #3b82f6; text-decoration: underline;" target="_blank">Privacy Policy</a>.
           </span>
@@ -767,7 +792,7 @@ class OpendoorFunnel {
       <button class="btn btn-primary" style="width: 100%;" onclick="submitForm()" data-translate="contact-submit">Get My Cash Offer</button>
       
       <p style="font-size: 0.75rem; color: #6b7280; text-align: center; margin-top: 1rem;" data-translate="contact-terms">
-        By clicking "Get My Cash Offer", you agree to HomeMAXX's 
+        By clicking "Get My Cash Offer", you agree to BlackBOX's 
         <a href="pages/legal/terms-of-service.html" style="color: #3b82f6;">terms of service</a> and 
         <a href="pages/legal/privacy-policy.html" style="color: #3b82f6;">Privacy Policy</a>.
       </p>
@@ -874,7 +899,7 @@ class OpendoorFunnel {
           data_collection_complete: true,
           
           // Lead source and tracking
-          leadSource: 'HomeMAXX Funnel',
+          leadSource: 'BlackBOX Funnel',
           funnelStep: 'Completed',
           submissionDate: new Date().toISOString(),
           userAgent: navigator.userAgent,
@@ -886,9 +911,45 @@ class OpendoorFunnel {
 
       console.log('Submitting comprehensive data to GHL webhook:', contactData);
 
+      // Send to Google Sheets directly
+      if (typeof window.submitToGoogleSheets === 'function') {
+        console.log('[GoogleSheets] Sending data to Google Sheets...');
+        window.submitToGoogleSheets({
+          address: this.formData.address || this.preconfirmedAddress || '',
+          city: localStorage.getItem('blackbox_city') || '',
+          state: localStorage.getItem('blackbox_state') || '',
+          zip: localStorage.getItem('blackbox_zip') || '',
+          bedrooms: this.formData.bedrooms || '',
+          bathrooms: this.formData.bathrooms || '',
+          squareFeet: this.formData.squareFeet || '',
+          yearBuilt: this.formData.yearBuilt || '',
+          lotSize: this.formData.lotSize || '',
+          firstName: firstName,
+          lastName: lastName,
+          email: email,
+          phone: phone,
+          timeline: this.formData.timeline || '',
+          motivations: Array.isArray(this.formData.motivations) ? this.formData.motivations.join(', ') : '',
+          priceExpectation: this.formData['price-expectation'] || '',
+          ownerType: this.formData['owner-type'] || '',
+          kitchenCountertops: this.formData['kitchen-countertops'] || '',
+          kitchenQuality: this.formData['kitchen-quality'] || '',
+          bathroomQuality: this.formData['bathroom-quality'] || '',
+          livingRoomQuality: this.formData['living-room-quality'] || '',
+          hasHOA: this.formData.hasHOA || '',
+          hoaFees: this.formData['hoa-fees'] || '',
+          propertyIssues: Array.isArray(this.formData['property-issues']) ? this.formData['property-issues'].join(', ') : '',
+          smsConsent: smsConsent ? 'yes' : 'no',
+          timestamp: new Date().toISOString(),
+          source: window.location.href
+        });
+      } else {
+        console.warn('[GoogleSheets] submitToGoogleSheets not available — google-sheets-integration.js may not be loaded');
+      }
+
       // Submit to GHL webhook
       const GHL_WEBHOOK_URL = 'https://services.leadconnectorhq.com/hooks/MyNhX7NAs8SVM9vQMbqZ/webhook-trigger/54168c84-2392-4dd4-b6ce-a4eb171801f9';
-      
+
       const response = await fetch(GHL_WEBHOOK_URL, {
         method: 'POST',
         headers: {
@@ -904,10 +965,10 @@ class OpendoorFunnel {
         console.log('Successfully submitted comprehensive data to GHL webhook');
         const responseText = await response.text();
         console.log('GHL webhook response:', responseText);
-        
+
         // Show success confirmation
         this.showSuccessConfirmation(firstName);
-        
+
       } else {
         console.error('GHL webhook submission failed:', response.status, response.statusText);
         const errorText = await response.text();
@@ -942,7 +1003,7 @@ class OpendoorFunnel {
           </ul>
         </div>
         <p style="color: #6b7280; font-size: 0.9rem;">
-          Questions? Call us at <strong>(725) 772-9847</strong> or email <strong>info@homemaxx.llc</strong>
+          Questions? Call us at <strong>(725) 772-9847</strong> or email <strong>hello@abovetopsecret.io</strong>
         </p>
         <button onclick="window.location.href='/'" class="btn btn-primary" style="margin-top: 1rem;">
           Return to Homepage
@@ -968,7 +1029,7 @@ class OpendoorFunnel {
           <h3 style="color: #ef4444; margin-bottom: 0.5rem;">Contact us directly:</h3>
           <p style="color: #374151; margin: 0.5rem 0;">
             <strong>Phone:</strong> (725) 772-9847<br>
-            <strong>Email:</strong> info@homemaxx.llc
+            <strong>Email:</strong> hello@abovetopsecret.io
           </p>
         </div>
         <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
@@ -1168,7 +1229,7 @@ class OpendoorFunnel {
   }
 
   saveDraft() {
-    localStorage.setItem('homemaxx_offer_progress', JSON.stringify({
+    localStorage.setItem('blackbox_offer_progress', JSON.stringify({
       currentStep: this.currentStep,
       formData: this.formData,
       userType: this.userType,

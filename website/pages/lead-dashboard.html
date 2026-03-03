@@ -3,279 +3,193 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lead Priority Dashboard - HomeMAXX</title>
+    <title>Lead Priority Dashboard - BlackBOX</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../assets/css/design-system.css">
+
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        /* Dashboard-specific styles (internal tool, unique layout) */
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 20px;
+            background: var(--bg-recessed);
+            padding: var(--space-6);
         }
-
         .dashboard-container {
             max-width: 1400px;
             margin: 0 auto;
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            background: var(--bg-surface);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-xl);
             overflow: hidden;
         }
-
         .dashboard-header {
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
-            color: white;
-            padding: 30px;
+            background: var(--neutral-900);
+            color: var(--text-on-dark);
+            padding: var(--space-8);
             text-align: center;
         }
-
         .dashboard-header h1 {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
+            font-family: var(--font-display);
+            font-size: var(--text-4xl);
+            margin-bottom: var(--space-3);
         }
-
         .dashboard-header p {
-            font-size: 1.1rem;
+            font-size: var(--text-lg);
             opacity: 0.9;
         }
-
         .filters-section {
-            padding: 20px 30px;
-            background: #f8f9fa;
-            border-bottom: 1px solid #e9ecef;
+            padding: var(--space-6) var(--space-8);
+            background: var(--bg-recessed);
+            border-bottom: 1px solid var(--border);
             display: flex;
-            gap: 20px;
+            gap: var(--space-6);
             align-items: center;
             flex-wrap: wrap;
         }
-
         .filter-group {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: var(--space-3);
         }
-
         .filter-group label {
             font-weight: 600;
-            color: #495057;
+            color: var(--text-secondary);
+            font-size: var(--text-sm);
         }
-
-        .filter-group select, .filter-group input {
-            padding: 8px 12px;
-            border: 1px solid #ced4da;
-            border-radius: 6px;
-            font-size: 14px;
+        .filter-group select,
+        .filter-group input {
+            padding: var(--space-2) var(--space-3);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            font-size: var(--text-sm);
+            font-family: var(--font-body);
         }
-
         .stats-row {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-            padding: 30px;
-            background: #f8f9fa;
+            gap: var(--space-6);
+            padding: var(--space-8);
+            background: var(--bg-recessed);
         }
-
         .stat-card {
-            background: white;
-            padding: 20px;
-            border-radius: 12px;
+            background: var(--bg-surface);
+            padding: var(--space-6);
+            border-radius: var(--radius-lg);
             text-align: center;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.07);
+            box-shadow: var(--shadow-sm);
         }
-
         .stat-number {
-            font-size: 2rem;
+            font-family: var(--font-display);
+            font-size: var(--text-3xl);
             font-weight: bold;
-            margin-bottom: 5px;
+            margin-bottom: var(--space-1);
         }
-
         .stat-label {
-            color: #6c757d;
-            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-size: var(--text-sm);
         }
-
-        .ultra-hot { color: #dc3545; }
-        .hot { color: #fd7e14; }
-        .warm { color: #ffc107; }
-        .lukewarm { color: #6c757d; }
-
+        .ultra-hot { color: var(--error); }
+        .hot { color: var(--accent-600); }
+        .warm { color: var(--accent-400); }
+        .lukewarm { color: var(--text-muted); }
         .leads-table {
             width: 100%;
             border-collapse: collapse;
-            margin: 0;
         }
-
         .leads-table th {
-            background: #495057;
-            color: white;
-            padding: 15px 12px;
+            background: var(--neutral-700);
+            color: var(--text-on-dark);
+            padding: var(--space-4) var(--space-3);
             text-align: left;
             font-weight: 600;
-            border-bottom: 2px solid #dee2e6;
+            font-size: var(--text-sm);
         }
-
         .leads-table td {
-            padding: 15px 12px;
-            border-bottom: 1px solid #dee2e6;
+            padding: var(--space-4) var(--space-3);
+            border-bottom: 1px solid var(--border);
             vertical-align: top;
+            font-size: var(--text-sm);
         }
-
-        .leads-table tr:hover {
-            background: #f8f9fa;
-        }
-
+        .leads-table tr:hover { background: var(--bg-recessed); }
         .priority-badge {
             display: inline-block;
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 0.8rem;
+            padding: var(--space-1) var(--space-3);
+            border-radius: var(--radius-full);
+            font-size: var(--text-xs);
             font-weight: bold;
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
-
-        .priority-ultra-hot {
-            background: #dc3545;
-            color: white;
-        }
-
-        .priority-hot {
-            background: #fd7e14;
-            color: white;
-        }
-
-        .priority-warm {
-            background: #ffc107;
-            color: #212529;
-        }
-
-        .priority-lukewarm {
-            background: #6c757d;
-            color: white;
-        }
-
-        .priority-cold {
-            background: #e9ecef;
-            color: #495057;
-        }
-
-        .margin-highlight {
-            font-weight: bold;
-            font-size: 1.1rem;
-        }
-
-        .contact-info {
-            font-size: 0.9rem;
-            color: #6c757d;
-        }
-
-        .action-buttons {
-            display: flex;
-            gap: 8px;
-        }
-
-        .btn {
-            padding: 6px 12px;
+        .priority-ultra-hot { background: var(--error); color: white; }
+        .priority-hot { background: var(--accent-600); color: white; }
+        .priority-warm { background: var(--accent-400); color: var(--neutral-900); }
+        .priority-lukewarm { background: var(--neutral-500); color: white; }
+        .priority-cold { background: var(--neutral-200); color: var(--neutral-600); }
+        .margin-highlight { font-weight: bold; font-size: var(--text-lg); }
+        .contact-info { font-size: var(--text-sm); color: var(--text-muted); }
+        .action-buttons { display: flex; gap: var(--space-2); }
+        .btn-sm {
+            padding: var(--space-1) var(--space-3);
             border: none;
-            border-radius: 6px;
-            font-size: 0.8rem;
+            border-radius: var(--radius-md);
+            font-size: var(--text-xs);
             cursor: pointer;
             text-decoration: none;
             display: inline-block;
             text-align: center;
+            font-family: var(--font-body);
+            font-weight: 500;
         }
-
-        .btn-primary {
-            background: #007bff;
-            color: white;
-        }
-
-        .btn-success {
-            background: #28a745;
-            color: white;
-        }
-
-        .btn-secondary {
-            background: #6c757d;
-            color: white;
-        }
-
-        .recommendations {
-            font-size: 0.85rem;
-            color: #495057;
-            margin-top: 5px;
-        }
-
-        .loading {
+        .btn-call { background: var(--accent-600); color: white; }
+        .btn-email { background: var(--neutral-500); color: white; }
+        .btn-contacted { background: var(--success); color: white; }
+        .recommendations { font-size: var(--text-xs); color: var(--text-secondary); margin-top: var(--space-1); }
+        .loading, .no-leads {
             text-align: center;
-            padding: 40px;
-            color: #6c757d;
+            padding: var(--space-12);
+            color: var(--text-muted);
         }
-
-        .no-leads {
-            text-align: center;
-            padding: 60px;
-            color: #6c757d;
-        }
-
         @media (max-width: 768px) {
-            .filters-section {
-                flex-direction: column;
-                align-items: stretch;
-            }
-            
-            .filter-group {
-                flex-direction: column;
-                align-items: stretch;
-            }
-            
-            .stats-row {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            
-            .leads-table {
-                font-size: 0.9rem;
-            }
-            
-            .leads-table th,
-            .leads-table td {
-                padding: 10px 8px;
-            }
+            .filters-section { flex-direction: column; align-items: stretch; }
+            .filter-group { flex-direction: column; align-items: stretch; }
+            .stats-row { grid-template-columns: repeat(2, 1fr); }
+            .leads-table { font-size: var(--text-xs); }
+            .leads-table th, .leads-table td { padding: var(--space-3) var(--space-2); }
         }
     </style>
 </head>
 <body>
     <div class="dashboard-container">
         <div class="dashboard-header">
-            <h1>🎯 Lead Priority Dashboard</h1>
+            <h1>Lead Priority Dashboard</h1>
             <p>Prioritized leads based on wholesale margins and deal quality</p>
         </div>
 
         <div class="filters-section">
             <div class="filter-group">
-                <label>Priority Level:</label>
+                <label for="priorityFilter">Priority Level:</label>
                 <select id="priorityFilter">
                     <option value="">All Priorities</option>
-                    <option value="ULTRA HOT">Ultra Hot 🔥🔥🔥</option>
-                    <option value="HOT">Hot 🔥🔥</option>
-                    <option value="WARM">Warm 🔥</option>
+                    <option value="ULTRA HOT">Ultra Hot</option>
+                    <option value="HOT">Hot</option>
+                    <option value="WARM">Warm</option>
                     <option value="LUKEWARM">Lukewarm</option>
                     <option value="COLD">Cold</option>
                 </select>
             </div>
-            
+
             <div class="filter-group">
-                <label>Min Margin:</label>
+                <label for="marginFilter">Min Margin:</label>
                 <input type="number" id="marginFilter" placeholder="$25,000" min="0" step="5000">
             </div>
-            
+
             <div class="filter-group">
-                <label>Timeline:</label>
+                <label for="timelineFilter">Timeline:</label>
                 <select id="timelineFilter">
                     <option value="">All Timelines</option>
                     <option value="asap">ASAP</option>
@@ -284,9 +198,9 @@
                     <option value="within_90_days">Within 90 Days</option>
                 </select>
             </div>
-            
+
             <div class="filter-group">
-                <label>Cash Offer:</label>
+                <label for="cashOfferFilter">Cash Offer:</label>
                 <select id="cashOfferFilter">
                     <option value="">All Leads</option>
                     <option value="true">Cash Offer Claimed</option>
@@ -343,7 +257,7 @@
                 contactInfo: {
                     name: "John Smith",
                     phone: "(702) 555-0123",
-                    email: "john@email.com"
+                    email: "hello@abovetopsecret.io"
                 },
                 submittedAt: "2024-01-15T10:30:00Z"
             },
@@ -361,7 +275,7 @@
                 contactInfo: {
                     name: "Sarah Johnson",
                     phone: "(480) 555-0456",
-                    email: "sarah@email.com"
+                    email: "hello@abovetopsecret.io"
                 },
                 submittedAt: "2024-01-14T14:15:00Z"
             }
@@ -372,26 +286,21 @@
 
         async function loadLeads() {
             try {
-                // In production, replace with actual API call
-                // const response = await fetch('/api/leads');
-                // allLeads = await response.json();
-                
-                // For demo, use sample data and calculate priorities
                 allLeads = await Promise.all(sampleLeads.map(async (lead) => {
                     const priorityResponse = await fetch('/.netlify/functions/lead-priority-scoring', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify(lead)
                     });
-                    
+
                     if (priorityResponse.ok) {
                         const priorityData = await priorityResponse.json();
                         return { ...lead, priority: priorityData };
                     }
-                    
+
                     return lead;
                 }));
-                
+
                 filteredLeads = [...allLeads];
                 renderLeads();
                 updateStats();
@@ -408,7 +317,7 @@
 
         function renderLeads() {
             const container = document.getElementById('leadsTableContainer');
-            
+
             if (filteredLeads.length === 0) {
                 container.innerHTML = `
                     <div class="no-leads">
@@ -419,7 +328,6 @@
                 return;
             }
 
-            // Sort by priority score (highest first)
             filteredLeads.sort((a, b) => (b.priority?.priorityScore || 0) - (a.priority?.priorityScore || 0));
 
             const tableHTML = `
@@ -439,7 +347,7 @@
                     </tbody>
                 </table>
             `;
-            
+
             container.innerHTML = tableHTML;
         }
 
@@ -447,14 +355,14 @@
             const priority = lead.priority || {};
             const margin = lead.novationPrice - lead.sellerPrice;
             const priorityClass = priority.priorityLevel?.toLowerCase().replace(/[^a-z]/g, '-') || 'cold';
-            
+
             return `
                 <tr>
                     <td>
                         <div class="priority-badge priority-${priorityClass}">
                             ${priority.priorityLevel || 'Unscored'}
                         </div>
-                        <div style="margin-top: 8px; font-weight: bold; color: #495057;">
+                        <div style="margin-top:8px;font-weight:bold;color:var(--text-secondary)">
                             Score: ${priority.priorityScore || 0}/100
                         </div>
                         ${priority.recommendations ? `
@@ -464,49 +372,49 @@
                         ` : ''}
                     </td>
                     <td>
-                        <div style="font-weight: 600; margin-bottom: 4px;">
+                        <div style="font-weight:600;margin-bottom:4px">
                             ${lead.address}
                         </div>
-                        <div style="font-size: 0.9rem; color: #6c757d;">
+                        <div class="contact-info">
                             Condition: ${lead.propertyCondition?.replace('_', ' ') || 'Unknown'}<br>
                             Motivation: ${lead.motivation?.replace('_', ' ') || 'Unknown'}
                         </div>
-                        ${lead.cashOfferClaimed ? '<div style="color: #28a745; font-weight: bold; margin-top: 4px;">💸 Cash Offer Claimed</div>' : ''}
+                        ${lead.cashOfferClaimed ? '<div style="color:var(--success);font-weight:bold;margin-top:4px">Cash Offer Claimed</div>' : ''}
                     </td>
                     <td>
-                        <div class="margin-highlight" style="color: ${margin >= 50000 ? '#dc3545' : margin >= 25000 ? '#fd7e14' : '#6c757d'};">
+                        <div class="margin-highlight" style="color:${margin >= 50000 ? 'var(--error)' : margin >= 25000 ? 'var(--accent-600)' : 'var(--text-muted)'}">
                             $${margin.toLocaleString()}
                         </div>
-                        <div style="font-size: 0.9rem; color: #6c757d; margin-top: 4px;">
+                        <div class="contact-info" style="margin-top:4px">
                             Seller: $${lead.sellerPrice.toLocaleString()}<br>
                             Novation: $${lead.novationPrice.toLocaleString()}<br>
                             Retail: $${lead.retailValue.toLocaleString()}
                         </div>
                     </td>
                     <td>
-                        <div style="font-weight: 600; margin-bottom: 4px;">
+                        <div style="font-weight:600;margin-bottom:4px">
                             ${lead.contactInfo?.name || 'Unknown'}
                         </div>
                         <div class="contact-info">
-                            📞 ${lead.contactInfo?.phone || 'No phone'}<br>
-                            ✉️ ${lead.contactInfo?.email || 'No email'}
+                            ${lead.contactInfo?.phone || 'No phone'}<br>
+                            ${lead.contactInfo?.email || 'No email'}
                         </div>
                     </td>
                     <td>
-                        <div style="font-weight: 600; color: ${lead.timeline === 'asap' ? '#dc3545' : lead.timeline?.includes('30') ? '#fd7e14' : '#6c757d'};">
+                        <div style="font-weight:600;color:${lead.timeline === 'asap' ? 'var(--error)' : lead.timeline?.includes('30') ? 'var(--accent-600)' : 'var(--text-muted)'}">
                             ${lead.timeline?.replace('_', ' ').toUpperCase() || 'Unknown'}
                         </div>
-                        <div style="font-size: 0.85rem; color: #6c757d; margin-top: 4px;">
+                        <div class="contact-info" style="margin-top:4px">
                             Submitted: ${new Date(lead.submittedAt).toLocaleDateString()}
                         </div>
                     </td>
                     <td>
                         <div class="action-buttons">
-                            <a href="tel:${lead.contactInfo?.phone}" class="btn btn-primary">📞 Call</a>
-                            <a href="mailto:${lead.contactInfo?.email}" class="btn btn-secondary">✉️ Email</a>
+                            <a href="tel:${lead.contactInfo?.phone}" class="btn-sm btn-call">Call</a>
+                            <a href="mailto:${lead.contactInfo?.email}" class="btn-sm btn-email">Email</a>
                         </div>
-                        <div style="margin-top: 8px;">
-                            <button class="btn btn-success" onclick="markAsContacted(${lead.id})">Mark Contacted</button>
+                        <div style="margin-top:8px">
+                            <button type="button" class="btn-sm btn-contacted" onclick="markAsContacted(${lead.id})">Mark Contacted</button>
                         </div>
                     </td>
                 </tr>
@@ -514,18 +422,11 @@
         }
 
         function updateStats() {
-            const stats = {
-                ultraHot: 0,
-                hot: 0,
-                warm: 0,
-                totalMargin: 0,
-                count: filteredLeads.length
-            };
+            const stats = { ultraHot: 0, hot: 0, warm: 0, totalMargin: 0, count: filteredLeads.length };
 
             filteredLeads.forEach(lead => {
                 const margin = lead.novationPrice - lead.sellerPrice;
                 stats.totalMargin += margin;
-                
                 const level = lead.priority?.priorityLevel || '';
                 if (level.includes('ULTRA HOT')) stats.ultraHot++;
                 else if (level.includes('HOT')) stats.hot++;
@@ -535,7 +436,7 @@
             document.getElementById('ultraHotCount').textContent = stats.ultraHot;
             document.getElementById('hotCount').textContent = stats.hot;
             document.getElementById('warmCount').textContent = stats.warm;
-            document.getElementById('avgMargin').textContent = stats.count > 0 ? 
+            document.getElementById('avgMargin').textContent = stats.count > 0 ?
                 `$${Math.round(stats.totalMargin / stats.count).toLocaleString()}` : '$0';
             document.getElementById('totalValue').textContent = `$${stats.totalMargin.toLocaleString()}`;
         }
@@ -548,12 +449,10 @@
 
             filteredLeads = allLeads.filter(lead => {
                 const margin = lead.novationPrice - lead.sellerPrice;
-                
                 if (priorityFilter && !lead.priority?.priorityLevel?.includes(priorityFilter)) return false;
                 if (marginFilter && margin < marginFilter) return false;
                 if (timelineFilter && lead.timeline !== timelineFilter) return false;
                 if (cashOfferFilter !== '' && lead.cashOfferClaimed.toString() !== cashOfferFilter) return false;
-                
                 return true;
             });
 
@@ -562,17 +461,14 @@
         }
 
         function markAsContacted(leadId) {
-            // In production, make API call to update lead status
             alert(`Lead ${leadId} marked as contacted!`);
         }
 
-        // Event listeners
         document.getElementById('priorityFilter').addEventListener('change', applyFilters);
         document.getElementById('marginFilter').addEventListener('input', applyFilters);
         document.getElementById('timelineFilter').addEventListener('change', applyFilters);
         document.getElementById('cashOfferFilter').addEventListener('change', applyFilters);
 
-        // Load leads on page load
         loadLeads();
     </script>
 </body>

@@ -3,21 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HomeMAXX | Fast Cash Offers for Your Home</title>
-    <base href="/">
+    <title>BlackBOX | Fast Cash Offers for Your Home</title>
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>">
-    <!-- CSS -->
-    <link rel="stylesheet" href="assets/css/opendoor-style.css">
-    <!-- Fonts -->
+    <!-- Design System -->
+    <link rel="stylesheet" href="assets/css/design-system.css">
+    <!-- Fonts: DM Sans (display) + Inter (body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Performance: preconnect to Maps for Places API -->
-    <link rel="preconnect" href="https://maps.googleapis.com" crossorigin>
-    <link rel="preconnect" href="https://maps.gstatic.com" crossorigin>
 </head>
 <body>
     <!-- Skip to main content -->
@@ -29,7 +25,7 @@
             <div class="header-inner">
                 <div class="logo">
                     <a href="/" class="logo-link">
-                        <span class="logo-text">Home<span class="text-primary">MAXX</span></span>
+                        <span class="logo-text">Black<span class="text-primary">BOX</span></span>
                     </a>
                 </div>
                 <div class="header-nav">
@@ -47,9 +43,9 @@
                 <div class="header-cta">
                     <a href="pages/address-entry.html" class="btn btn-primary">Get offer</a>
                 </div>
-                <button class="mobile-menu-toggle" 
-                        aria-label="Toggle mobile menu" 
-                        aria-expanded="false" 
+                <button class="mobile-menu-toggle"
+                        aria-label="Toggle mobile menu"
+                        aria-expanded="false"
                         aria-controls="main-navigation"
                         tabindex="0">
                     <span class="sr-only">Menu</span>
@@ -64,13 +60,13 @@
     </header>
 
     <main id="main-content">
-        <!-- Hero Section - Opendoor Style -->
+        <!-- Hero Section -->
         <section class="hero" aria-labelledby="hero-heading">
             <div class="container">
                 <div class="hero-content">
                     <h1 id="hero-heading">Simple, Easy, Efficient.</h1>
                     <p class="lead">Get a competitive cash offer in 24 hours. Skip the hassle, close on your schedule.</p>
-                    
+
                     <!-- Address capture: primary CTA -->
                     <form class="hero-address" onsubmit="return false" aria-label="Start with your property address">
                         <label for="heroAddress" class="sr-only">Enter your home address</label>
@@ -81,12 +77,12 @@
                 </div>
             </div>
         </section>
-        
+
         <!-- Property Showcase Section -->
         <section class="section">
             <div class="container">
                 <div class="property-showcase">
-                    <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Beautiful home exterior" class="property-image">
+                    <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Beautiful home exterior with manicured lawn" class="property-image" width="1200" height="800" loading="lazy">
                     <div class="offer-overlays">
                         <div class="offer-bubble">
                             <div class="offer-avatar">JM</div>
@@ -96,7 +92,7 @@
                             </div>
                         </div>
                         <div class="offer-bubble">
-                            <div class="offer-avatar" style="background: var(--primary); color: white;">💰</div>
+                            <div class="offer-avatar" aria-hidden="true">💰</div>
                             <div class="offer-details">
                                 <h4>Save up to <span class="value-highlight savings-percentage">6</span>% in fees</h4>
                                 <p class="offer-amount">No realtor commissions</p>
@@ -113,38 +109,36 @@
                 </div>
             </div>
         </section>
-        
+
         <!-- Start Your Sale Section -->
-        <section class="section bg-light">
+        <section class="section bg-recessed">
             <div class="container">
                 <div class="section-header text-center">
                     <h2>Your home, your timeline.</h2>
                     <p class="lead">We make selling your home as simple as possible.</p>
                 </div>
-                
+
                 <!-- Mobile App Preview -->
-                <div style="text-align: center; margin: 3rem 0;">
-                    <div style="display: inline-block; background: #000; border-radius: 25px; padding: 8px; box-shadow: 0 20px 40px rgba(0,0,0,0.3);">
-                        <div style="background: white; border-radius: 20px; padding: 2rem 1.5rem; width: 300px; min-height: 400px; position: relative;">
-                            <div style="text-align: center; margin-bottom: 1rem; font-size: 0.875rem; color: #666;">9:41</div>
-                            <div style="background: #f3f4f6; height: 4px; border-radius: 2px; margin-bottom: 2rem;"></div>
-                            <div style="text-align: left;">
-                                <div style="font-size: 0.875rem; color: #1a56ff; margin-bottom: 0.5rem;">1983 Juanita Ave</div>
-                                <div style="color: #1a56ff; font-size: 0.75rem; float: right; margin-top: -1.5rem;">Save</div>
-                                <h3 style="font-size: 1.5rem; font-weight: 600; margin: 1rem 0; color: #111;">How would you describe your kitchen?</h3>
+                <div class="mobile-preview">
+                    <div class="phone-mockup">
+                        <div class="phone-frame">
+                            <div class="phone-screen">
+                                <div class="status-bar">9:41</div>
+                                <div class="app-content">
+                                    <div class="address-display">1983 Juanita Ave</div>
+                                    <div class="save-button">Save</div>
+                                    <h3 class="question-text">How would you describe your kitchen?</h3>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-                
-                <div style="text-align: center;">
-                    <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">Cash offer</h3>
+
+                <div class="text-center">
+                    <h3>Cash offer</h3>
                 </div>
             </div>
         </section>
-
-
-
 
         <!-- Selling Options Section -->
         <section class="section">
@@ -152,176 +146,173 @@
                 <div class="section-header text-center">
                     <h2>Selling options</h2>
                 </div>
-                
-                <div style="text-align: center; margin: 3rem 0;">
-                    <div style="display: inline-flex; align-items: center; gap: 1rem; background: var(--primary-50); padding: 1rem 2rem; border-radius: 12px; border: 1px solid var(--primary-200);">
-                        <div style="width: 40px; height: 40px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600;">🏠</div>
-                        <div style="text-align: left;">
-                            <div style="font-size: 0.875rem; color: var(--text-muted);">Cash offer</div>
-                            <div style="font-size: 1.5rem; font-weight: 700; color: var(--text);">HomeMAXX</div>
+
+                <div class="text-center">
+                    <div class="offer-bubble" style="display: inline-flex;">
+                        <div class="offer-avatar" aria-hidden="true">🏠</div>
+                        <div class="offer-details">
+                            <h4>Cash offer</h4>
+                            <p class="offer-amount">BlackBOX &mdash; $438,350</p>
                         </div>
-                        <div style="font-size: 2rem; font-weight: 800; color: var(--text); margin-left: 2rem;">$438,350</div>
                     </div>
                 </div>
-                
+
                 <div class="section-header text-center">
-                    <h2>Stress-Free, No Hassle Process. </h2>
+                    <h2>Stress-Free, No Hassle Process.</h2>
                 </div>
             </div>
         </section>
-        
-        <!-- Comparison Section - Storydoor Style -->
+
+        <!-- Comparison Section -->
         <section class="comparison-section">
             <div class="container">
                 <div class="section-header text-center">
-                    <h2>You're in control of <span style="color: var(--primary);">selling your home</span></h2>
+                    <h2>You're in control of <span class="text-accent">selling your home</span></h2>
                 </div>
-                
+
                 <!-- Benefits Grid -->
-                <div class="grid three" style="margin-bottom: 4rem;">
+                <div class="grid three">
                     <div class="step">
-                        <div class="step-number"><i class="fa-solid fa-handshake"></i></div>
+                        <div class="step-number"><i class="fa-solid fa-handshake" aria-hidden="true"></i></div>
                         <h3>Save up to <span class="value-highlight savings-percentage">6</span>% in fees</h3>
                         <p>No realtor commissions or hidden costs when you sell directly to us.</p>
                     </div>
                     <div class="step">
-                        <div class="step-number"><i class="fa-solid fa-shield-alt"></i></div>
+                        <div class="step-number"><i class="fa-solid fa-shield-alt" aria-hidden="true"></i></div>
                         <h3>No closing costs</h3>
                         <p>Save up to an additional 4% of your sale. We cover all closing costs when you sell directly to us.</p>
                     </div>
                     <div class="step">
-                        <div class="step-number"><i class="fa-solid fa-calendar-check"></i></div>
+                        <div class="step-number"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></div>
                         <h3>Close in as few as <span class="value-highlight days-to-close">7</span> days</h3>
                         <p>Pick your preferred move-out date. We'll close on your timeline, not ours.</p>
                     </div>
                     <div class="step">
-                        <div class="step-number"><i class="fa-solid fa-trophy"></i></div>
+                        <div class="step-number"><i class="fa-solid fa-trophy" aria-hidden="true"></i></div>
                         <h3><span class="value-highlight cash-offers">500</span>+ guaranteed cash offers</h3>
                         <p>We make you a competitive cash offer based on your home's value and market conditions.</p>
                     </div>
                     <div class="step">
-                        <div class="step-number"><i class="fa-solid fa-tools"></i></div>
+                        <div class="step-number"><i class="fa-solid fa-tools" aria-hidden="true"></i></div>
                         <h3>No upgrades or repairs</h3>
                         <p>We buy homes as-is. No need to spend time or money on repairs or upgrades.</p>
                     </div>
                     <div class="step">
-                        <div class="step-number"><i class="fa-solid fa-eye-slash"></i></div>
+                        <div class="step-number"><i class="fa-solid fa-eye-slash" aria-hidden="true"></i></div>
                         <h3>Skip the showings</h3>
                         <p>No need to prep your home for showings. We make an offer based on public records and photos.</p>
                     </div>
                     <div class="step">
-                        <div class="step-number"><i class="fa-solid fa-broom"></i></div>
+                        <div class="step-number"><i class="fa-solid fa-broom" aria-hidden="true"></i></div>
                         <h3>No cleaning necessary</h3>
                         <p>Sell your home as-is. No deep cleaning, staging, or preparation required before we buy.</p>
                     </div>
                     <div class="step">
-                        <div class="step-number"><i class="fa-solid fa-dollar-sign"></i></div>
-                        <h3>Seller concessions <span style="color: #ff1493; font-size: 0.8em;">*If qualified for up to $7,500 instant cash</span> <i class="fa-solid fa-exclamation" style="color: #ff1493; animation: pulse 2s infinite;"></i></h3>
+                        <div class="step-number"><i class="fa-solid fa-dollar-sign" aria-hidden="true"></i></div>
+                        <h3>Seller concessions</h3>
                         <p>We can provide seller concessions to help with your moving costs and transition expenses.</p>
                     </div>
                 </div>
-                
-                <!-- How HomeMAXX compares to listing -->
+
+                <!-- How BlackBOX compares to listing -->
                 <div class="section-header text-center">
-                    <h2>How HomeMAXX <span style="color: var(--primary);">compares to listing</span></h2>
+                    <h2>How BlackBOX <span class="text-accent">compares to listing</span></h2>
                 </div>
-                
+
                 <div class="comparison-grid">
                     <div class="comparison-side">
                         <h3>Traditional home sale</h3>
                         <span class="comparison-stat">6%</span>
                         <div class="comparison-label">commission*</div>
-                        
+
                         <div class="comparison-details">
                             <div class="comparison-item">
                                 <span>Average days to close a sale</span>
-                                <span>55 days ❌</span>
+                                <span>55 days</span>
                             </div>
                             <div class="comparison-item">
                                 <span>Average number of showings</span>
-                                <span>15-25 showings ❌</span>
+                                <span>15-25 showings</span>
                             </div>
                         </div>
                     </div>
-                    
+
                     <div class="comparison-vs">vs</div>
-                    
+
                     <div class="comparison-side">
-                        <h3>Selling to HomeMAXX</h3>
+                        <h3>Selling to BlackBOX</h3>
                         <span class="comparison-stat">0%</span>
                         <div class="comparison-label">average commission*</div>
-                        
+
                         <div class="comparison-details">
                             <div class="comparison-item">
                                 <span>Average days to close a sale</span>
-                                <span>7-12 days ✅</span>
+                                <span>7-12 days</span>
                             </div>
                             <div class="comparison-item">
                                 <span>Average number of showings</span>
-                                <span>1 showing ✅</span>
+                                <span>1 showing</span>
                             </div>
                         </div>
                     </div>
                 </div>
-                
+
                 <!-- Transaction costs comparison -->
-                <div style="margin-top: 4rem;">
-                    <h3 style="text-align: center; margin-bottom: 2rem;">Transaction costs</h3>
-                    
+                <section class="section-sm">
+                    <h3 class="text-center">Transaction costs</h3>
+
                     <div class="comparison-grid">
                         <div class="comparison-side">
                             <div class="comparison-details">
                                 <div class="comparison-item">
                                     <span>Seller pays</span>
-                                    <span>2% - Seller pays ❌</span>
+                                    <span>2% - Seller pays</span>
                                 </div>
                                 <div class="comparison-item">
-                                    <span>What Pros Closing Costs?</span>
-                                    <span>Up to 9% ❌</span>
+                                    <span>Closing costs</span>
+                                    <span>Up to 9%</span>
                                 </div>
                                 <div class="comparison-item">
-                                    <span>Seller Concessions</span>
-                                    <span>$1,500 - $30,000 ❌</span>
+                                    <span>Seller concessions</span>
+                                    <span>$1,500 - $30,000</span>
                                 </div>
                                 <div class="comparison-item">
-                                    <span>Buyer's Inspection Repair costs</span>
-                                    <span></span>
+                                    <span>Inspection repair costs</span>
+                                    <span>Varies</span>
                                 </div>
                             </div>
                         </div>
-                        
+
                         <div class="comparison-vs">vs</div>
-                        
+
                         <div class="comparison-side">
                             <div class="comparison-details">
                                 <div class="comparison-item">
+                                    <span>Seller pays</span>
                                     <span>None</span>
-                                    <span>✅</span>
                                 </div>
                                 <div class="comparison-item">
-                                    <span>What Pros Closing Costs?</span>
-                                    <span>None ✅</span>
+                                    <span>Closing costs</span>
+                                    <span>None</span>
                                 </div>
                                 <div class="comparison-item">
-                                    <span>Seller Concessions</span>
-                                    <span>None - Sell as-is ✅</span>
+                                    <span>Seller concessions</span>
+                                    <span>Sell as-is</span>
                                 </div>
                                 <div class="comparison-item">
-                                    <span>Buyer's Inspection Repair costs</span>
-                                    <span>None ✅</span>
+                                    <span>Inspection repair costs</span>
+                                    <span>None</span>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
-                
-                <div class="text-center" style="margin-top: 3rem;">
+                </section>
+
+                <div class="text-center">
                     <button id="offerCTABtn" class="btn btn-primary btn-lg">Get your cash offer</button>
                 </div>
             </div>
         </section>
-
-        
     </main>
 
     <!-- Footer -->
@@ -329,7 +320,7 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-about">
-                    <div class="footer-logo">HomeMAXX</div>
+                    <div class="footer-logo">BlackBOX</div>
                     <p>We help homeowners sell their properties quickly and easily for cash, with no hidden fees or repairs needed.</p>
                     <div class="social-links">
                         <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
@@ -355,15 +346,15 @@
                 <div class="footer-contact">
                     <h3>Contact Us</h3>
                     <address>
-                        <p><i class="fas fa-envelope"></i> <a href="mailto:info@homemaxx.llc">info@homemaxx.llc</a></p>
-                        <p><i class="fas fa-phone"></i> <a href="tel:+17257729847">(725) 772-9847</a> <span class="contact-hours">• 8am–8pm PST</span></p>
+                        <p><i class="fas fa-envelope" aria-hidden="true"></i> <a href="mailto:hello@abovetopsecret.io">hello@abovetopsecret.io</a></p>
+                        <p><i class="fas fa-phone" aria-hidden="true"></i> <a href="tel:+17257729847">(725) 772-9847</a> <span class="contact-hours">8am-8pm PST</span></p>
                     </address>
                 </div>
             </div>
             <div class="copyright">
-                <p>&copy; 2025 HomeMAXX. All rights reserved. | <a href="pages/legal/privacy-policy.html">Privacy Policy</a> | <a href="pages/legal/terms-of-service.html">Terms of Service</a> | <a href="pages/legal/investment-disclaimer.html">Investment Disclaimer</a> | <a href="pages/legal/privacy-request.html">Privacy Request</a> | <a href="pages/legal/opt-out.html">Opt-Out</a></p>
-                <p class="legal-notes" style="margin-top:.35rem;color:#aab0c6">
-                    HomeMaxx LLC • 6628 Sky Pointe Dr. Ste.129-1378, Las Vegas, NV 89131 • Privacy: <a href="mailto:ru@homemaxx.llc">ru@homemaxx.llc</a> • Support: <a href="tel:+17257729847">(725) 772-9847</a> (8am–8pm PST)<br>
+                <p>&copy; 2026 BlackBOX. All rights reserved. | <a href="pages/legal/privacy-policy.html">Privacy Policy</a> | <a href="pages/legal/terms-of-service.html">Terms of Service</a> | <a href="pages/legal/investment-disclaimer.html">Investment Disclaimer</a> | <a href="pages/legal/privacy-request.html">Privacy Request</a> | <a href="pages/legal/opt-out.html">Opt-Out</a></p>
+                <p class="legal-notes">
+                    BlackBox LLC &bull; 6628 Sky Pointe Dr. Ste.129-1378, Las Vegas, NV 89131 &bull; Privacy: <a href="mailto:hello@abovetopsecret.io">hello@abovetopsecret.io</a> &bull; Support: <a href="tel:+17257729847">(725) 772-9847</a> (8am-8pm PST)<br>
                     We use remarketing (Meta/Google). You can opt out of sharing under CPRA on our <a href="pages/legal/opt-out.html">Opt-Out</a> page.
                 </p>
             </div>
@@ -381,7 +372,7 @@
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q6KGS5K7ZE"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);} // eslint-disable-line
+      function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-Q6KGS5K7ZE');
     </script>
@@ -392,52 +383,46 @@
     <script src="assets/js/cookie-consent.js" defer></script>
     <script src="assets/js/ghl-integration.js" defer></script>
     <script src="assets/js/resume-offer.js" defer></script>
-    <script src="assets/js/cash-offer-popup.js" defer></script>
-    <!-- build-stamp: phase2-2025-08-20T10:41-0700 -->
-    
-    <!-- Google Places Autocomplete -->
+    <script src="assets/js/photon-autocomplete.js" defer></script>
+    <script src="assets/js/google-sheets-integration.js" defer></script>
+
     <script>
-      // Attach Places to both the hero input and the contact form input.
-      function initGooglePlaces() {
-        try {
-          var hero = document.getElementById('heroAddress');
-          if (hero && window.google && google.maps && google.maps.places) {
-            var acHero = new google.maps.places.Autocomplete(hero, { types: ['address'], fields: ['formatted_address'] });
-            acHero.addListener('place_changed', function () {
-              var p = acHero.getPlace();
-              if (p && p.formatted_address) hero.value = p.formatted_address;
-            });
-          }
-          var input = document.getElementById('propertyAddress');
-          if (input && window.google && google.maps && google.maps.places) {
-            var ac = new google.maps.places.Autocomplete(input, { types: ['address'], fields: ['formatted_address'] });
-            ac.addListener('place_changed', function () {
-              var place = ac.getPlace();
-              if (place && place.formatted_address) input.value = place.formatted_address;
-            });
-          }
-        } catch (e) { /* noop */ }
-      }
-      // Remove the conflicting redirect functionality - let main.js handle it
+
       (function bindHeroCTA(){
         function go() {
           var addr = (document.getElementById('heroAddress')||{}).value || '';
-          if (!addr.trim()) { (document.getElementById('heroAddress')||{}).focus?.(); return; }
-          try { if (window.gtag) window.gtag('event', 'hero_start', { action: 'click', location: 'homepage_hero' }); } catch(e) {}
+          if (!addr.trim()) {
+            (document.getElementById('heroAddress')||{}).focus?.();
+            return;
+          }
+          try {
+            if (window.gtag) window.gtag('event', 'hero_start', { action: 'click', location: 'homepage_hero' });
+          } catch(e) {}
+
+          localStorage.setItem('blackbox_address', addr);
+          window.location.href = 'pages/address-entry.html';
         }
+
         if (document.readyState === 'loading') {
           document.addEventListener('DOMContentLoaded', function(){
-            var btn = document.getElementById('heroStart'); if (btn) btn.addEventListener('click', go);
-            var inp = document.getElementById('heroAddress'); if (inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); go(); }});
+            var btn = document.getElementById('heroStart');
+            if (btn) btn.addEventListener('click', go);
+            var inp = document.getElementById('heroAddress');
+            if (inp) inp.addEventListener('keydown', function(e){
+              if(e.key==='Enter'){ e.preventDefault(); go(); }
+            });
           });
         } else {
-          var btn = document.getElementById('heroStart'); if (btn) btn.addEventListener('click', go);
-          var inp = document.getElementById('heroAddress'); if (inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); go(); }});
+          var btn = document.getElementById('heroStart');
+          if (btn) btn.addEventListener('click', go);
+          var inp = document.getElementById('heroAddress');
+          if (inp) inp.addEventListener('keydown', function(e){
+            if(e.key==='Enter'){ e.preventDefault(); go(); }
+          });
         }
-        
-        // Bind offer CTA button
+
         document.addEventListener('DOMContentLoaded', function() {
-          const offerBtn = document.getElementById('offerCTABtn');
+          var offerBtn = document.getElementById('offerCTABtn');
           if (offerBtn) {
             offerBtn.addEventListener('click', function() {
               window.location.href = 'pages/address-entry.html';
@@ -446,101 +431,7 @@
         });
       })();
     </script>
-    <script>
-      function initGooglePlaces() {
-        // Initialize Google Places for homepage
-        if (typeof window.attachPlaces === 'function') {
-          window.attachPlaces();
-        }
-      }
-    </script>
-    <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBHBid-FjKVCrF1E4IL90jD71fTAUcwv4s&libraries=places&loading=async&callback=initGooglePlaces"></script>
-  <script src="assets/js/animated-highlights.js"></script>
+    <script src="assets/js/animated-highlights.js"></script>
 
-    <!-- Live slots remaining (Netlify Function) -->
-    <script>
-      (function fetchSlots(){
-        function setText(id, value){ var el = document.getElementById(id); if(el){ el.textContent = String(value); } }
-        fetch('/.netlify/functions/slots', { headers: { 'Accept': 'application/json' }, cache: 'no-store' })
-          .then(function(r){ return r.json(); })
-          .then(function(json){ if(json && typeof json.remaining === 'number'){ setText('slotsRemainingHome', json.remaining); } })
-          .catch(function(){});
-      })();
-    </script>
-
-    <!-- Success/Error Alert Styles -->
-    <style>
-        /* Minimal critical CSS for new hero elements to avoid CLS */
-        .offer-banner { display:flex; align-items:center; gap:.5rem; margin:.75rem 0 1rem; padding:.625rem .875rem; border-radius:10px; background:linear-gradient(90deg, rgba(255,215,115,.25), rgba(255,255,255,0)); border:1px solid rgba(255,193,7,.45); }
-        .offer-banner .badge { background:#FFC107; color:#111; font-weight:700; padding:.2rem .5rem; border-radius:6px; font-size:.8rem; }
-        .offer-banner .offer-text { font-weight:600; }
-        .hero-address { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1rem; }
-        .hero-address input { flex:1 1 360px; min-height:48px; padding:.75rem .9rem; border:1px solid var(--border, #e5e7eb); border-radius:12px; font-size:1rem; }
-        .hero-address .btn { min-height:48px; padding:.75rem 1rem; border-radius:12px; }
-        .assistive-text { font-size:.85rem; color:#6b7280; margin-top:.25rem; }
-        @media (max-width: 480px) { .hero-address input { flex-basis:100%; } }
-        .form-alert {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 1100;
-            max-width: 400px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            opacity: 1;
-            transition: opacity 0.3s ease;
-        }
-        
-        .form-alert.fade-out {
-            opacity: 0;
-        }
-        
-        .form-alert .btn-close {
-            margin-left: 1rem;
-        }
-        
-        .form-group {
-            margin-bottom: 1.25rem;
-        }
-        
-        .form-control:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 0.25rem rgba(79, 70, 229, 0.15);
-        }
-        
-        .was-validated .form-control:invalid,
-        .form-control.is-invalid {
-            border-color: var(--error);
-            padding-right: calc(1.5em + 0.75rem);
-            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='12' height='12' fill='none' stroke='%23dc3545'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath stroke-linejoin='round' d='M5.8 3.6h.4L6 6.5z'/%3e%3ccircle cx='6' cy='8.2' r='.6' fill='%23dc3545' stroke='none'/%3e%3c/svg%3e");
-            background-repeat: no-repeat;
-            background-position: right calc(0.375em + 0.1875rem) center;
-            background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
-        }
-        
-        .was-validated .form-control:valid,
-        .form-control.is-valid {
-            border-color: var(--success);
-            padding-right: calc(1.5em + 0.75rem);
-            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3e%3cpath fill='%23198754' d='M2.3 6.73L.6 4.53c-.4-1.04.46-1.4 1.1-.8l1.1 1.4 3.4-3.8c.6-.63 1.6-.27 1.2.7l-4 4.6c-.43.5-.8.4-1.1.1z'/%3e%3c/svg%3e");
-            background-repeat: no-repeat;
-            background-position: right calc(0.375em + 0.1875rem) center;
-            background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
-        }
-        
-        .invalid-feedback {
-            display: none;
-            width: 100%;
-            margin-top: 0.25rem;
-            font-size: 0.875em;
-            color: var(--error);
-        }
-        
-        .was-validated .form-control:invalid ~ .invalid-feedback,
-        .was-validated .form-control:invalid ~ .invalid-tooltip,
-        .form-control.is-invalid ~ .invalid-feedback,
-        .form-control.is-invalid ~ .invalid-tooltip {
-            display: block;
-        }
-    </style>
 </body>
 </html>

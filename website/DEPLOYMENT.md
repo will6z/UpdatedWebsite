@@ -1,6 +1,6 @@
-# HomeMAXX Website Deployment Guide
+# BlackBOX Website Deployment Guide
 
-This guide provides step-by-step instructions for deploying the HomeMAXX website and setting up the GoHighLevel integration.
+This guide provides step-by-step instructions for deploying the BlackBOX website and setting up the GoHighLevel integration.
 
 ## Prerequisites
 

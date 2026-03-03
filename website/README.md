@@ -1,6 +1,6 @@
-# HomeMAXX Real Estate Website
+# BlackBOX Real Estate Website
 
-A modern, accessible, and responsive real estate website for HomeMAXX, built with HTML5, CSS3, and vanilla JavaScript.
+A modern, accessible, and responsive real estate website for BlackBOX, built with HTML5, CSS3, and vanilla JavaScript.
 
 ## Features
 
@@ -44,8 +44,8 @@ website/
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/yourusername/homemaxx-website.git
-   cd homemaxx-website
+   git clone https://github.com/yourusername/blackbox-website.git
+   cd blackbox-website
    ```
 
 2. Open `index.html` in your browser to view the website locally.
@@ -159,4 +159,4 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## Contact
 
-For support or questions, please contact [your-email@example.com](mailto:your-email@example.com).
+For support or questions, please contact [hello@abovetopsecret.io](mailto:hello@abovetopsecret.io).

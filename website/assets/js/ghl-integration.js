@@ -96,7 +96,7 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         } catch (error) {
             console.error('Error submitting form:', error);
-            showAlert('danger', 'There was an error submitting your form. Please try again or contact us directly at info@homemaxx.llc');
+            showAlert('danger', 'There was an error submitting your form. Please try again or contact us directly at hello@abovetopsecret.io');
             document.dispatchEvent(new CustomEvent('ghl:submit:error', { 
                 detail: { error: String(error) } 
             }));

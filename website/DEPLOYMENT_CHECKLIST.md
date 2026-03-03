@@ -1,4 +1,4 @@
-# HomeMAXX Website Deployment Checklist
+# BlackBOX Website Deployment Checklist
 
 ## Pre-Deployment Tasks
 
@@ -111,4 +111,4 @@
 - Web Host Support: [Contact Info]
 - Domain Registrar: [Contact Info]
 - Development Team: [Contact Info]
-- GoHighLevel Support: support@gohighlevel.com
+- GoHighLevel Support: hello@abovetopsecret.io

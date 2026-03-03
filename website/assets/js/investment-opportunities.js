@@ -1,5 +1,5 @@
 /**
- * HomeMAXX Investment Opportunities
+ * BlackBOX Investment Opportunities
  * Handles the display and interaction with investment properties
  */
 
@@ -329,7 +329,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                             <p class="agent-title">Senior Investment Advisor</p>
                                             <p class="agent-contact">
                                                 <i class="fas fa-phone-alt"></i> (555) 123-4567<br>
-                                                <i class="fas fa-envelope"></i> michael@homemaxx.llc
+                                                <i class="fas fa-envelope"></i> hello@abovetopsecret.io
                                             </p>
                                         </div>
                                     </div>

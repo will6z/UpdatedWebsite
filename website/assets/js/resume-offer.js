@@ -1,7 +1,7 @@
 // Resume Offer Functionality
 class OfferResume {
   constructor() {
-    this.storageKey = 'homemaxx_offer_progress';
+    this.storageKey = 'blackbox_offer_progress';
     this.progress = this.getSavedProgress();
     this.init();
   }
@@ -288,7 +288,7 @@ class OfferResume {
 // Initialize when DOM is ready
 document.addEventListener('DOMContentLoaded', function() {
   // Auto-clear any existing minimal data on page load BEFORE initializing
-  const existingData = localStorage.getItem('homemaxx_offer_progress');
+  const existingData = localStorage.getItem('blackbox_offer_progress');
   if (existingData) {
     try {
       const parsed = JSON.parse(existingData);
@@ -296,11 +296,11 @@ document.addEventListener('DOMContentLoaded', function() {
       // If it's just address data without real survey progress, clear it
       if (parsed.address && (!parsed.currentStep || parsed.currentStep <= 1) && !parsed.propertyDetails) {
         console.log('Auto-clearing minimal data on page load');
-        localStorage.removeItem('homemaxx_offer_progress');
+        localStorage.removeItem('blackbox_offer_progress');
       }
     } catch (e) {
       console.log('Clearing corrupted data');
-      localStorage.removeItem('homemaxx_offer_progress');
+      localStorage.removeItem('blackbox_offer_progress');
     }
   }
   

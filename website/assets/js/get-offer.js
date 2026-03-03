@@ -1,6 +1,6 @@
 'use strict';
 /**
- * HomeMAXX Get Offer Funnel Controller
+ * BlackBOX Get Offer Funnel Controller
  * Multi-step flow with validation, progress, and Places autocomplete.
  */
 (function () {
